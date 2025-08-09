@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Issue Table</title>
+  <link rel="stylesheet" href="./issueTable.css">
+</head>
+<body>
+
+<!-- Home Page Button (Top Left) -->
+<button class="home-btn" onclick="window.location.href='/'">Home Page</button>
+
+<!-- Logout Button (Top Right) -->
+<button class="logout-btn" onclick="window.location.href='/logout'">Logout</button>
+
+
+    <div class="message">
+    List of issues raised in your department
+    </div>
+
+  <table class="table">
+    <thead>
+      <tr>
+        <th scope="col">Name</th>
+        <th scope="col">Email</th>
+        <th scope="col">Department</th>
+        <th scope="col">Status</th>
+      </tr>
+    </thead>
+    <tbody>
+      {{#each users}}
+      <tr>
+        <td data-label="Name">{{this.username}}</td>
+        <td data-label="Email">{{this.email}}</td>
+        <td data-label="Department">{{this.department}}</td>
+        <td data-label="Status">{{this.status}}</td>
+      </tr>
+      {{/each}}
+    </tbody>
+  </table>
+
+
+      <button class="back-btn" onclick="window.location.href='/issue_form'">Raise an issue for another department </button>
+
+</body>
+</html>

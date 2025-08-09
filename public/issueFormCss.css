@@ -1,0 +1,197 @@
+/* Base Reset & Global Styles */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-family: 'Segoe UI', sans-serif;
+  font-size: 16px;
+}
+
+body {
+  min-height: 100vh;
+  background: linear-gradient(135deg, #00c6ff, #0072ff);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+}
+
+/* Container */
+.container {
+  width: 100%;
+  max-width: 500px;
+  background-color: #fff;
+  padding: 40px;
+  border-radius: 16px;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.1);
+  animation: fadeIn 0.5s ease;
+}
+
+.back-btn {
+  position: absolute;
+  top: 20px;
+  left: 20px;
+  margin-right: 10px;       /* space between buttons */
+  padding: 8px 16px;
+  background-color: #007bff;
+  color: white;
+  border: none;
+  border-radius: 5px;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+/* Position the second button slightly right of the first */
+.back-btn:nth-child(2) {
+  left: 150px; /* adjust as needed */
+}
+
+.back-btn:hover {
+  background-color: #0056b3;
+}
+
+/* Fixed Logout Button - Top Right */
+.logout-btn {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  z-index: 1000;
+  padding: 10px 20px;
+  background-color: #dc3545;
+  color: white;
+  font-size: 14px;
+  font-weight: 500;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+  transition: background-color 0.3s ease;
+}
+
+.logout-btn:hover {
+  background-color: #a71d2a;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Form Heading */
+.issue-form h2 {
+  font-size: 1.75rem;
+  color: #333;
+  text-align: center;
+  margin-bottom: 24px;
+}
+
+/* Form Fields */
+.issue-form label {
+  display: block;
+  margin-bottom: 6px;
+  font-weight: 600;
+  color: #444;
+  font-size: 0.95rem;
+}
+
+.issue-form input,
+.issue-form select,
+.issue-form textarea {
+  width: 100%;
+  padding: 12px 14px;
+  margin-bottom: 18px;
+  border: 1px solid #ccc;
+  border-radius: 10px;
+  background-color: #f9f9f9;
+  font-size: 1rem;
+  transition: all 0.3s ease;
+}
+
+.issue-form input:focus,
+.issue-form select:focus,
+.issue-form textarea:focus {
+  border-color: #0072ff;
+  background-color: #fff;
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(0, 114, 255, 0.1);
+}
+
+/* Button */
+.issue-form button {
+  width: 100%;
+  padding: 14px;
+  font-size: 1rem;
+  font-weight: bold;
+  color: #fff;
+  background-color: #0072ff;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: background 0.3s ease;
+}
+
+.issue-form button:hover {
+  background-color: #005fcc;
+}
+
+/* Media Queries */
+
+/* Tablet and below */
+@media (max-width: 768px) {
+  html {
+    font-size: 15px;
+  }
+
+  .container {
+    padding: 30px;
+  }
+
+  .issue-form h2 {
+    font-size: 1.5rem;
+  }
+
+  .issue-form input,
+  .issue-form select,
+  .issue-form textarea {
+    font-size: 0.95rem;
+  }
+
+  .issue-form button {
+    font-size: 0.95rem;
+  }
+}
+
+/* Phones */
+@media (max-width: 480px) {
+  html {
+    font-size: 14px;
+  }
+
+  .container {
+    padding: 25px 20px;
+  }
+
+  .issue-form h2 {
+    font-size: 1.4rem;
+  }
+
+  .issue-form input,
+  .issue-form select,
+  .issue-form textarea {
+    font-size: 0.9rem;
+    padding: 10px 12px;
+  }
+
+  .issue-form label {
+    font-size: 0.85rem;
+  }
+
+  .issue-form button {
+    padding: 12px;
+    font-size: 0.95rem;
+  }
+}

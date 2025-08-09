@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Login</title>
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <div class="background"></div>
+
+  <div class="login-container">
+    <form class="login-form" action="/login" method="POST">
+
+        {{#if user_error_list}}
+          <script>
+            alert("Check Your Details!");
+            window.location.href = "/user_error_list";
+          </script>
+        {{/if}}
+
+        {{#if issue_form}}
+          <script>
+            alert("Raise an issue!");
+            window.location.href = "/issue_form";
+          </script>
+        {{/if}}
+
+        {{#if checkmsg}}
+          <h3 style="color: red ">Invalid Credential.</h3>
+        {{/if}}
+
+        {{#if passmesg}}
+          <h3 style="color: red ">Invalid username or password.</h3>
+        {{/if}}
+        </br>
+
+      <h2>Welcome Back</h2>
+
+      <div class="input-group">
+        <label for="username">Username</label>
+        <input type="text" id="username" placeholder="Enter your username" name="name"required>
+      </div>
+
+      <div class="input-group">
+        <label for="password">Password</label>
+        <input type="password" id="password" name="cpassword" placeholder="Enter your password" required>
+      </div>
+
+
+      <button type="submit" class="submit-btn">Login</button>
+
+      <p class="signup-link">Don't have an account? <a href="/signup">Sign Up</a></p>
+    </form>
+  </div>
+</body>
+</html>
