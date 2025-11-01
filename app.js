@@ -129,7 +129,7 @@ app.post("/login", (req, res) => {
       const hashedPassword = result[0].cpassword;
       const email = result[0].email;
       const role = result[0].role;
-      const Id = result[0].Id; //  Get user id for linking
+      const Id = result[0].Id; // Get user id for linking
 
       bcrypt.compare(cpassword, hashedPassword, (err, isMatch) => {
         if (err) return res.send("Error verifying password");
@@ -138,25 +138,27 @@ app.post("/login", (req, res) => {
           return res.render("login", { passmesg: true });
         }
 
-        //  Save user details in session including Id
+        // Save user details in session including Id
         req.session.user = { Id, name, email, role };
 
         if (role === "user") {
+          // Ask DB: does this user have ANY issue with status 'pending' ?
+          // Using LOWER(...) in SQL makes the comparison case-insensitive.
           mysql.query(
-            "SELECT status, department FROM issues WHERE user_id = ?",
+            "SELECT COUNT(*) AS pendingCount FROM issues WHERE user_id = ? AND LOWER(TRIM(status)) = 'pending'",
             [Id],
-            (err2, issueResult) => {
+            (err2, countResult) => {
               if (err2) return res.send("Error checking issue status");
 
-              if (
-                issueResult.length > 0 &&
-                issueResult[0].status?.trim().toLowerCase() === "pending"
-              ) {
-                 res.render("login", { user_error_list: true });
-                // return res.redirect("/user_error_list");
+              const pendingCount = countResult[0].pendingCount || 0;
+              if (pendingCount > 0) {
+                // user has at least one pending issue
+                // return res.render("issue_table");
+               return res.redirect("/user_error_list");
               } else {
-                res.render("login", { issue_form: true });
-                // return res.redirect("/issue_form");
+                // no pending issues
+                return res.render("login", { issue_form: true });
+                // or: return res.redirect("/issue_form");
               }
             }
           );
@@ -167,6 +169,7 @@ app.post("/login", (req, res) => {
     }
   );
 });
+
 
 app.post("/userIssue", isAuthenticated, (req, res) => {
   const { id, department, subject, description } = req.body;
@@ -223,21 +226,44 @@ app.get("/user_error_list", isAuthenticated, (req, res) => {
   }
 });
 
+// Display all issues for admin
 app.get("/admin_issues", isAuthenticated, (req, res) => {
+  const msg = req.query.msg || null;
   mysql.query("SELECT * FROM issues", (err, result) => {
     if (err) throw err;
-    res.render("admin_issue_table", { users: result });
+    res.render("admin_issue_table", { users: result, msg });
   });
 });
 
+
+// Update issue status and send mail if resolved
+// Update issue status and send mail if resolved
 app.post("/update_status", isAuthenticated, (req, res) => {
   const { email, status } = req.body;
   const qry = "UPDATE issues SET status = ? WHERE email = ?";
+
   mysql.query(qry, [status, email], (err, result) => {
     if (err) throw err;
-    res.redirect("/admin_issues");
+
+    if (status.toLowerCase() === "resolved") {
+      const mailOptions = {
+        from: process.env.EMAIL_USER,
+        to: email,
+        subject: "Your Issue Has Been Resolved",
+        text: "Hello,\n\nYour issue has been resolved successfully. Thank you for staying with us!\n\nBest regards,\nSupport Team"
+      };
+
+      transporter.sendMail(mailOptions, (error, info) => {
+        if (error) console.log("Error sending email:", error);
+        else res.redirect("/admin_issues?msg=Issue+resolved+successfully");
+      });
+    } else {
+      res.redirect("/admin_issues?msg=Status+updated");
+    }
   });
 });
+
+
 
 app.get("/logout", (req, res) => {
   req.session.destroy((err) => {
